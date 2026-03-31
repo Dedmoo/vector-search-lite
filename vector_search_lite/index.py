@@ -48,6 +48,17 @@ class VectorIndex:
         self._docs[doc_id] = text
         self._dirty = True
 
+    def remove(self, doc_id: str) -> bool:
+        """Remove a document. Returns True if it existed."""
+        if doc_id not in self._docs:
+            return False
+        del self._docs[doc_id]
+        self._dirty = True
+        return True
+
+    def contains(self, doc_id: str) -> bool:
+        return doc_id in self._docs
+
     def __len__(self) -> int:
         return len(self._docs)
 
