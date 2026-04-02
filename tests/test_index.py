@@ -57,3 +57,13 @@ def test_reindex_after_add():
     idx.add("b", "alpha alpha alpha")
     hits = idx.search("alpha", k=2)
     assert len(hits) == 2
+
+
+def test_remove_and_contains():
+    idx = VectorIndex()
+    idx.add("a", "alpha beta")
+    assert idx.contains("a")
+    assert idx.remove("a") is True
+    assert not idx.contains("a")
+    assert idx.remove("missing") is False
+    assert len(idx) == 0
