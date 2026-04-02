@@ -6,3 +6,5 @@
 
 - CLI for quick TF-IDF search demos.
 
+- Tests for remove/contains and the CLI.
+
