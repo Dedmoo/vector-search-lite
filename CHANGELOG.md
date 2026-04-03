@@ -8,3 +8,5 @@
 
 - Tests for remove/contains and the CLI.
 
+- Document remove API and CLI usage in README.
+
