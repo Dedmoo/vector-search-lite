@@ -10,3 +10,9 @@
 
 - Document remove API and CLI usage in README.
 
+- Register vector-search-lite console script.
+
+- Note that TF-IDF is lexical, not paraphrase-aware.
+
+- Confirm remove is idempotent for missing document ids.
+
