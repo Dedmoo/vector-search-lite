@@ -86,5 +86,6 @@ class VectorIndex:
             SearchHit(doc_id, cosine_similarity(query_vec, vec), self._docs[doc_id])
             for doc_id, vec in self._vectors.items()
         ]
+        hits = [h for h in hits if h.score > 0]
         hits.sort(key=lambda h: h.score, reverse=True)
         return hits[:k]

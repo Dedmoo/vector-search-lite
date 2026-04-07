@@ -22,7 +22,14 @@ def test_relevant_document_ranks_first():
 
 def test_k_limits_results():
     idx = build_index()
-    assert len(idx.search("data", k=2)) == 2
+    hits = idx.search("python machine learning data", k=2)
+    assert len(hits) == 2
+    assert all(h.score > 0 for h in hits)
+
+
+def test_zero_score_hits_are_filtered():
+    idx = build_index()
+    assert idx.search("zzzznonexistenttoken", k=5) == []
 
 
 def test_empty_index_returns_empty():
