@@ -1,9 +1,10 @@
 # Vector Search Lite
 
-A tiny, dependency-free semantic search engine in pure Python. It builds TF-IDF
+A tiny, dependency-free **lexical** search engine in pure Python. It builds TF-IDF
 vectors from your documents and ranks them against a query using cosine
-similarity, the same core idea behind the vector databases used in modern RAG
-pipelines, but with zero external dependencies and no setup.
+similarity. Cosine ranking is the same scoring layer used by many vector stores;
+this demo uses classical TF-IDF weights instead of learned embeddings, with zero
+external dependencies.
 
 - Pure standard library (no `numpy`, no external services)
 - TF-IDF vectorizer with smoothed inverse document frequency
@@ -54,6 +55,17 @@ index.add("d3", "The Mediterranean diet includes olive oil and vegetables")
 for hit in index.search("training ml on datasets", k=2):
     print(f"{hit.doc_id}  {hit.score:.3f}  {hit.text}")
 # d2 ranks first
+
+index.remove("d3")
+assert not index.contains("d3")
+```
+
+## CLI usage
+
+```bash
+python -m vector_search_lite.cli "machine learning" \
+  -d "d1=Machine learning models are trained on datasets" \
+  -d "d2=Olive oil and vegetables" -k 2
 ```
 
 You can also use the vectorizer on its own:

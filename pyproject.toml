@@ -12,6 +12,9 @@ license = { file = "LICENSE" }
 authors = [{ name = "Mehmet Serin" }]
 keywords = ["vector-search", "tfidf", "cosine-similarity", "rag", "retrieval"]
 
+[project.scripts]
+vector-search-lite = "vector_search_lite.cli:main"
+
 [tool.setuptools]
 packages = ["vector_search_lite"]
 
