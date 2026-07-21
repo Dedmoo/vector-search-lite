@@ -77,6 +77,54 @@ vec = TfidfVectorizer().fit(["the cat sat", "the dog ran"])
 print(vec.transform("a fast cat"))   # sparse {term: weight} dict
 ```
 
+## Domain model
+
+Class-level view of the main types and how they relate (fields, operations and dependencies).
+
+```mermaid
+classDiagram
+    direction TB
+    class SearchHit {
+        <<dataclass>>
+        +doc_id: str
+        +score: float
+        +text: str
+    }
+    class TfidfVectorizer {
+        +vocabulary_: dict
+        +idf_: dict
+        +fit(documents) TfidfVectorizer
+        +transform(text) dict
+        +fit_transform(documents) list
+    }
+    class VectorIndex {
+        -_docs: dict
+        -_vectorizer: TfidfVectorizer
+        -_vectors: dict
+        +add(doc_id, text)
+        +remove(doc_id) bool
+        +contains(doc_id) bool
+        +search(query, k) list~SearchHit~
+    }
+    class tfidf {
+        <<module>>
+        +tokenize(text) list
+    }
+    class index {
+        <<module>>
+        +cosine_similarity(a, b) float
+    }
+    class cli {
+        <<module>>
+        +main(argv) int
+    }
+    VectorIndex *-- TfidfVectorizer
+    VectorIndex ..> SearchHit
+    TfidfVectorizer ..> tfidf
+    VectorIndex ..> index
+    cli ..> VectorIndex
+```
+
 ## Running the tests
 
 ```bash
